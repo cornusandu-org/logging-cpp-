@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdarg.h>
+#include <string.h>
 
 #include "../include/log.h"
 
@@ -28,6 +29,15 @@ void log(enum LogLevel level, const char* msg, ...) {
     if (level == LOG_ERROR || level == LOG_CRITICAL) {
         fprintf(stderr, "[%s]      ", level_to_str[level]);
         vfprintf(stderr, msg, list);
+        if (msg[strlen(msg) - 1] != '\n') {
+            fprintf(stderr, "\n");
+        }
+    } else {
+        fprintf(stderr, "[%s]      ", level_to_str[level]);
+        vfprintf(stderr, msg, list);
+        if (msg[strlen(msg) - 1] != '\n') {
+            fprintf(stderr, "\n");
+        }
     }
 
     goto_no_fddebug:
